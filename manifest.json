@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "toolpkg_id": "com.operit.bridge_hub",
-  "version": "1.6.18",
+  "version": "1.8.18",
   "api_version": "2.0.0",
   "main": "dist/main.js",
   "display_name": {
@@ -29,10 +29,14 @@
   "resources": [],
   "author": "lihe233",
   "homepage": "https://github.com/lihe233/bridge-hub",
-  "requires": [
+  "optional_requires": [
     {
       "id": "com.operit.waifu",
       "min_version": "1.0.0"
+    },
+    {
+      "id": "com.operit.character_cards",
+      "min_version": "0.1.0"
     }
   ]
 }
