@@ -4072,17 +4072,6 @@ async function statusSnapshot() {
         })(),
         gwApplying: !!__gwApplying, gwPending: !!__gwPending,
         uiKind: __UI_KIND, uiKeys: __UI_KEYS, uiHasDefault: __UI_HAS_DEFAULT, uiErr: __UI_ERR,
-/* @@DEV_BEGIN@@ */
-        // 运行时能力探针：出站/入站文件都依赖这几个接口，出问题先看这一行。
-        apiProbe: (function () {
-            try {
-                var f = Tools.Files || {};
-                return "readBinary=" + (typeof f.readBinary) + " download=" + (typeof f.download)
-                    + " writeBinary=" + (typeof f.writeBinary) + " crypto=" + (typeof CryptoJS)
-                    + " okhttp=" + (typeof OkHttp);
-            } catch (e) { return "ERR " + String(e).slice(0, 60); }
-        })(),
-        /* @@DEV_END@@ */
         hubDir: __vpBack(HUB), received: state.received, replied: state.replied, accounts: list,
         io: state.io || "-", ioErr: state.ioErr || "",
         logLines: state.logLines.length, logs: state.logLines.slice(-40),
@@ -4445,13 +4434,6 @@ async function handleTool(name, p) {
                 return { success: true, via: "term" };
             } catch (e) { var __m = errText(e); if (__m.indexOf("executing") >= 0) __m = "目标对话正在执行中，请等空闲后再试"; return { success: false, error: __m }; }
         }
-        /* @@DEV_BEGIN@@ */
-        // 界面埋点：只在排障时开，生产包会被 build.py 整段剥掉（UI 那边调用是 try/catch 的，剥了不报错）。
-        if (short === "bridge_uilog") {
-            await rlog("UI " + String((p && p.msg) || "").slice(0, 200));
-            return { success: true };
-        }
-        /* @@DEV_END@@ */
         if (short === "trash_list") {
             var tl = await trashReconcile();
             return { success: true, items: tl, accounts: (await statusSnapshot()).accounts };
